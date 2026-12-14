@@ -3,14 +3,14 @@ imagePullPolicy: IfNotPresent   # a commit id never changes, so a local copy is 
 backend:
   image:
     repository: ghcr.io/sari-shtainowitz/shoplist-backend
-    tag: "667a1d8"
+    tag: "badcab9"
 
 stats:
   image:
     repository: ghcr.io/sari-shtainowitz/shoplist-stats
-    tag: "667a1d8"
+    tag: "badcab9"
 
 frontend:
   image:
     repository: ghcr.io/sari-shtainowitz/shoplist-frontend
-    tag: "667a1d8"
+    tag: "badcab9"
