@@ -6,8 +6,8 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read      
-  packages: write     
+  contents: read
+  packages: write
 
 jobs:
   test:
@@ -29,11 +29,11 @@ jobs:
         run: helm lint helm/shoplist
 
   build:
-    needs: test                                
+    needs: test
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        service: [backend, stats, frontend]    
+        service: [backend, stats, frontend]
     steps:
       - name: Get the code
         uses: actions/checkout@v6
@@ -64,3 +64,27 @@ jobs:
 
       - name: Summary
         run: echo "Pushed ghcr.io/$OWNER/shoplist-${{ matrix.service }}:$TAG" >> "$GITHUB_STEP_SUMMARY"
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v6
+
+      - name: Write the new tag into values-registry.yaml
+        run: |
+          TAG=${GITHUB_SHA::7}
+          sed -i -E "s/^([[:space:]]*tag:).*/\1 \"${TAG}\"/" helm/shoplist/values-registry.yaml
+          cat helm/shoplist/values-registry.yaml
+
+      - name: Commit and push
+        run: |
+          TAG=${GITHUB_SHA::7}
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add helm/shoplist/values-registry.yaml
+          git commit -m "Deploy ${TAG}" || { echo "nothing to commit"; exit 0; }
+          git push
