@@ -3,14 +3,14 @@ imagePullPolicy: IfNotPresent   # a commit id never changes, so a local copy is 
 backend:
   image:
     repository: ghcr.io/sari-shtainowitz/shoplist-backend
-    tag: latest                 # only a fallback. Pass the commit id with --set
+    tag: "23fdd6c"
 
 stats:
   image:
     repository: ghcr.io/sari-shtainowitz/shoplist-stats
-    tag: latest
+    tag: "23fdd6c"
 
 frontend:
   image:
     repository: ghcr.io/sari-shtainowitz/shoplist-frontend
-    tag: latest
+    tag: "23fdd6c"
